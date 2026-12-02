@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>// Mohamed Slaam — Graphic Designer</title>
+<meta name="description" content="Mohamed Slaam — Graphic designer: branding, social media and AI-powered marketing videos. Egypt · Gulf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <a class="nav__logo" href="#top"><span class="prompt">//</span> Mohamed&nbsp;Slaam</a>
+  <nav class="nav__links">
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="nav__tools">
+    <button id="langToggle" class="tool-btn" aria-label="Switch language">عربي</button>
+    <button id="themeToggle" class="tool-btn" aria-label="Toggle theme">☀</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="terminal">
+      <div class="terminal__bar">
+        <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+        <span class="terminal__title">mohamed@slaam: ~</span>
+      </div>
+      <div class="terminal__body">
+        <p><span class="prompt">$</span> whoami</p>
+        <p class="term-out" data-i18n="hero.whoami">Graphic designer — branding, social media, AI-powered marketing videos.</p>
+        <p><span class="prompt">$</span> cat mission.txt</p>
+        <p class="term-out" data-i18n="hero.mission">I bring ideas, not just execution.</p>
+        <p><span class="prompt">$</span> ./open-portfolio <span class="cursor">▊</span></p>
+      </div>
+    </div>
+
+    <h1 class="hero__name">MOHAMED<br>SLAAM<span class="accent">.</span></h1>
+    <p class="hero__name-ar">محمد سلام</p>
+    <p class="hero__role" data-i18n="hero.role">Graphic Designer <span class="sep">|</span> Branding <span class="sep">|</span> Social Media</p>
+
+    <div class="chips">
+      <span class="chip" data-i18n="hero.chip1">2+ years experience</span>
+      <span class="chip">2023 — <span data-i18n="hero.present">Present</span></span>
+      <span class="chip" data-i18n="hero.chip3">Egypt · Gulf</span>
+    </div>
+
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#work" data-i18n="hero.cta1">View work</a>
+      <a class="btn" href="#contact" data-i18n="hero.cta2">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="section">
+    <h2 class="section__title"><span class="prompt">//</span> <span data-i18n="services.title">What I do</span></h2>
+    <div class="grid grid--4">
+      <article class="hl-card">
+        <div class="hl-card__num">01</div>
+        <h3 data-i18n="services.1.t">Brand Identity</h3>
+        <p data-i18n="services.1.d">Logos and full visual identities built to last — from the first mark to the complete brand system.</p>
+      </article>
+      <article class="hl-card">
+        <div class="hl-card__num">02</div>
+        <h3 data-i18n="services.2.t">Social Media Design</h3>
+        <p data-i18n="services.2.d">Feeds, campaigns and seasonal content that move people from awareness to conversion.</p>
+      </article>
+      <article class="hl-card">
+        <div class="hl-card__num">03</div>
+        <h3 data-i18n="services.3.t">Advertising</h3>
+        <p data-i18n="services.3.d">Visual ad content that supports campaigns and actually achieves their goals.</p>
+      </article>
+      <article class="hl-card">
+        <div class="hl-card__num">04</div>
+        <h3 data-i18n="services.4.t">AI-Powered Marketing Videos</h3>
+        <p data-i18n="services.4.d">Marketing videos produced with the newest AI workflows, without losing the human idea.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" class="section">
+    <h2 class="section__title"><span class="prompt">//</span> <span data-i18n="work.title">Selected work</span></h2>
+    <p class="section__sub" data-i18n="work.sub">Real clients, real briefs. Filter by field.</p>
+
+    <div class="filters" id="filters">
+      <button class="filter is-active" data-filter="all" data-i18n="work.all">All</button>
+      <button class="filter" data-filter="branding" data-i18n="work.branding">Branding</button>
+      <button class="filter" data-filter="social" data-i18n="work.social">Social Media</button>
+      <button class="filter" data-filter="ads" data-i18n="work.ads">Advertising</button>
+    </div>
+
+    <div class="grid grid--3" id="workGrid">
+
+      <article class="card" data-cat="branding">
+        <div class="card__cover"><img src="work-berrys.jpg" alt="Berry's Nails brand identity" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Berry's Nails] <span data-i18n="work.berrys.t">Brand Identity</span></h3>
+          <p data-i18n="work.berrys.d">Full identity for a nail-care brand: logo, packaging, bags and stationery.</p>
+          <p class="takeaway" data-i18n="work.berrys.k">A soft, premium look that carries from the bag to the feed.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="branding">
+        <div class="card__cover"><img src="work-dapper.jpg" alt="Dapper brand identity" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Dapper] <span data-i18n="work.dapper.t">Brand Identity</span></h3>
+          <p data-i18n="work.dapper.d">Identity and visual language for a menswear label.</p>
+          <p class="takeaway" data-i18n="work.dapper.k">Sharp type and disciplined grids for a sharp product.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="branding social">
+        <div class="card__cover"><img src="work-starfashion.jpg" alt="Star Fashion designs" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Star Fashion] <span data-i18n="work.star.t">Branding + Social</span></h3>
+          <p data-i18n="work.star.d">Brand visuals and social content for a fashion retailer.</p>
+          <p class="takeaway" data-i18n="work.star.k">One visual voice across every drop.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social">
+        <div class="card__cover"><img src="work-hala.jpg" alt="Hala Tourism social media" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Hala Tourism] <span data-i18n="work.hala.t">Social Media</span></h3>
+          <p data-i18n="work.hala.d">Travel content and campaign designs for a tourism brand.</p>
+          <p class="takeaway" data-i18n="work.hala.k">Destinations people can feel before they book.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social ads">
+        <div class="card__cover"><img src="work-multivision.jpg" alt="Multi Vision campaigns" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Multi Vision] <span data-i18n="work.mv.t">Social + Campaigns</span></h3>
+          <p data-i18n="work.mv.d">Awareness and campaign content for a finishing & interior design company.</p>
+          <p class="takeaway" data-i18n="work.mv.k">From zero to a page that sells the craft.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social ads">
+        <div class="card__cover"><img src="work-mnafea.jpg" alt="Mnafea agency campaigns" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Mnafea] <span data-i18n="work.mnafea.t">Campaigns</span></h3>
+          <p data-i18n="work.mnafea.d">Awareness and seasonal campaigns for Mnafea Marketing Agency & Web Solutions.</p>
+          <p class="takeaway" data-i18n="work.mnafea.k">Seasonal content all year, never off-brand.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="branding">
+        <div class="card__cover"><img src="work-marks.jpg" alt="Selected logo marks" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Selected Marks] <span data-i18n="work.marks.t">Logo Wall</span></h3>
+          <p data-i18n="work.marks.d">A wall of marks: Madar, El-Alamya, T&D, Multi Vision and more.</p>
+          <p class="takeaway" data-i18n="work.marks.k">Every mark earns its place.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="social">
+        <div class="card__cover"><img src="work-ramadan.jpg" alt="Ramadan and seasonal posts" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Seasonal] <span data-i18n="work.ramadan.t">Ramadan & Occasions</span></h3>
+          <p data-i18n="work.ramadan.d">Visual content for seasonal events and promotions all year.</p>
+          <p class="takeaway" data-i18n="work.ramadan.k">Right moment, right look.</p>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ads">
+        <div class="card__cover"><img src="work-ads.jpg" alt="Advertising designs" loading="lazy"></div>
+        <div class="card__body">
+          <h3>[Ad Content] <span data-i18n="work.ads2.t">Sales-Driven Design</span></h3>
+          <p data-i18n="work.ads2.d">Designs focused on driving sales and supporting paid campaigns.</p>
+          <p class="takeaway" data-i18n="work.ads2.k">Pretty is easy. Selling is the job.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats">
+    <div class="stat"><div class="stat__num">2+</div><div class="stat__label" data-i18n="stats.1">Years of experience</div></div>
+    <div class="stat"><div class="stat__num">7+</div><div class="stat__label" data-i18n="stats.2">Brands & clients</div></div>
+    <div class="stat"><div class="stat__num">52</div><div class="stat__label" data-i18n="stats.3">Portfolio pages</div></div>
+    <div class="stat"><div class="stat__num">3</div><div class="stat__label" data-i18n="stats.4">Adobe tools, mastered</div></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section">
+    <h2 class="section__title"><span class="prompt">//</span> <span data-i18n="about.title">About</span></h2>
+    <div class="about">
+      <div class="about__text">
+        <h3 data-i18n="about.cs">Career summary</h3>
+        <p data-i18n="about.cs.d">Creative graphic designer with 2+ years in graphic design, social media and branding. Passionate about AI-powered marketing videos and delivering high-quality work. I bring ideas, not just execution, to make clients happy.</p>
+
+        <h3 data-i18n="about.xp">Experience</h3>
+        <div class="xp">
+          <div class="xp__when">2023 — <span data-i18n="hero.present">Present</span></div>
+          <div class="xp__what">
+            <strong data-i18n="about.xp.t">Graphic Designer — Freelance & personal projects</strong>
+            <ul>
+              <li data-i18n="about.xp.1">Designed logos, social media posts and marketing visuals.</li>
+              <li data-i18n="about.xp.2">Created brand identities and visual concepts for various projects.</li>
+              <li data-i18n="about.xp.3">Delivered creative designs for digital platforms using Adobe Photoshop & Illustrator.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="about__side">
+        <h3 data-i18n="about.skills">Software skills</h3>
+        <div class="skill"><span>Adobe Illustrator</span><div class="bar"><i style="--p:95%"></i></div></div>
+        <div class="skill"><span>Adobe Photoshop</span><div class="bar"><i style="--p:95%"></i></div></div>
+        <div class="skill"><span>Adobe Lightroom</span><div class="bar"><i style="--p:85%"></i></div></div>
+
+        <h3 data-i18n="about.partners">Partners of success</h3>
+        <p class="partners" data-i18n="about.partners.d">Al-Hayat Medical Labs · Multi Vision · Mnafea · Madar · El-Alamya · T&D · Berry's Nails · Dapper · Hala Tourism · Star Fashion</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section">
+    <h2 class="section__title"><span class="prompt">//</span> <span data-i18n="contact.title">Keep in touch</span></h2>
+    <p class="section__sub" data-i18n="contact.sub">Have a brand to build or a feed to fix? My inbox is open.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:eng1mohamed12345@gmail.com">
+        <span class="contact-card__k">email</span>
+        <span class="contact-card__v">eng1mohamed12345@gmail.com</span>
+      </a>
+      <a class="contact-card" href="https://wa.me/201007359657" target="_blank" rel="noopener">
+        <span class="contact-card__k">whatsapp / phone</span>
+        <span class="contact-card__v" dir="ltr">+20 100 735 9657</span>
+      </a>
+      <a class="contact-card" href="https://www.behance.net/mohmedslaam" target="_blank" rel="noopener">
+        <span class="contact-card__k">behance</span>
+        <span class="contact-card__v">behance.net/mohmedslaam</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/mohamed-slaam" target="_blank" rel="noopener">
+        <span class="contact-card__k">linkedin</span>
+        <span class="contact-card__v">linkedin.com/in/mohamed-slaam</span>
+      </a>
+      <a class="contact-card" href="https://www.facebook.com/mohamed.sallam" target="_blank" rel="noopener">
+        <span class="contact-card__k">facebook</span>
+        <span class="contact-card__v">facebook.com/mohamed.sallam</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span><span class="prompt">$</span> exit 0</span>
+  <span>© 2026 Mohamed Slaam — <span data-i18n="footer.made">Designed & built with taste.</span></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
