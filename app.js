@@ -119,4 +119,49 @@
       });
     });
   });
+
+  // ---- lightbox gallery ----
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbCount = document.getElementById('lbCount');
+  var items = [];
+  document.querySelectorAll('#workGrid .card').forEach(function (card, i) {
+    var img = card.querySelector('.card__cover img');
+    items.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', card: card });
+    card.addEventListener('click', function () { openLb(i); });
+  });
+  var cur = 0;
+  function render() {
+    var it = items[cur];
+    lbImg.src = it.src;
+    lbImg.alt = it.alt;
+    var h3 = it.card.querySelector('.card__body h3');
+    lbTitle.textContent = h3 ? h3.textContent.trim() : '';
+    lbCount.textContent = (cur + 1) + ' / ' + items.length;
+    [items[(cur + 1) % items.length], items[(cur - 1 + items.length) % items.length]].forEach(function (x) {
+      var pre = new Image(); pre.src = x.src;
+    });
+  }
+  function openLb(i) { cur = i; render(); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  function step(d) { cur = (cur + d + items.length) % items.length; render(); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+  document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+  });
+  var touchX = null;
+  lb.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
 })();
