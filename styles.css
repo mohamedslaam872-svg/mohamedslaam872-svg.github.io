@@ -223,3 +223,11 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
   .lightbox__nav--prev{inset-inline-start:calc(50% - 64px)}
   .lightbox__nav--next{inset-inline-end:calc(50% - 64px)}
 }
+
+/* about photo */
+.about__photo{margin:0 0 22px}
+.about__photo img{
+  width:100%;display:block;object-fit:cover;
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 18px 50px -22px rgba(0,0,0,.55);
+}
