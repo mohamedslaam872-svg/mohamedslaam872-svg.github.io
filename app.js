@@ -165,6 +165,31 @@
     avatar.addEventListener('animationend', function () { avatar.classList.remove('is-spinning'); });
   }
 
+  // ---- scroll reveal: sections and cards animate in as you scroll ----
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var rv = [];
+    document.querySelectorAll('.section__title,.section__sub').forEach(function (el) { rv.push([el, '', 0]); });
+    document.querySelectorAll('.grid--4 .hl-card').forEach(function (el, i) { rv.push([el, i % 2 ? 'reveal--left' : 'reveal--right', (i % 4) * 70]); });
+    document.querySelectorAll('#workGrid .card').forEach(function (el, i) { rv.push([el, '', (i % 3) * 70]); });
+    document.querySelectorAll('.stats .stat').forEach(function (el, i) { rv.push([el, '', i * 70]); });
+    document.querySelectorAll('.contact-grid .contact-card').forEach(function (el, i) { rv.push([el, '', (i % 3) * 70]); });
+    var aboutText = document.querySelector('.about__text');
+    if (aboutText) rv.push([aboutText, 'reveal--left', 0]);
+    var aboutSide = document.querySelector('.about__side');
+    if (aboutSide) rv.push([aboutSide, 'reveal--right', 0]);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (t) {
+      t[0].classList.add('reveal');
+      if (t[1]) t[0].classList.add(t[1]);
+      if (t[2]) t[0].style.transitionDelay = t[2] + 'ms';
+      io.observe(t[0]);
+    });
+  }
+
   // ---- work filters ----
   var filters = document.querySelectorAll('.filter');
   var cards = document.querySelectorAll('#workGrid .card');
