@@ -225,7 +225,8 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
 }
 
 /* hero avatar: circle, orbiting badges, click to spin */
-.hero__stage{position:relative;width:230px;height:230px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.hero__stage{position:relative;width:230px;height:230px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;animation:stageIn .8s cubic-bezier(.2,.7,.3,1) both}
+@keyframes stageIn{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:none}}
 .hero__avatar{
   position:relative;width:168px;height:168px;margin:0;border-radius:50%;overflow:hidden;
   border:3px solid var(--accent);cursor:pointer;
@@ -249,7 +250,16 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
   .hero__avatar{width:140px;height:140px}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero__avatar{animation:none}
+  .hero__avatar,.hero__stage{animation:none}
+}
+
+/* scroll reveal (added by JS; no-JS users see content normally) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+.reveal--left{transform:translateX(26px)}
+.reveal--right{transform:translateX(-26px)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1 !important;transform:none !important;transition:none}
 }
 
 /* about photo */
