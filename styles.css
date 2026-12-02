@@ -224,6 +224,70 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
   .lightbox__nav--next{inset-inline-end:calc(50% - 64px)}
 }
 
+/* boot intro */
+.boot{
+  position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  background:var(--bg);padding:20px;transition:opacity .5s,visibility .5s;
+}
+.boot.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.boot.is-off{display:none}
+.boot__panel{
+  width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7);overflow:hidden;
+  animation:bootPop .45s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes bootPop{from{transform:scale(.92) translateY(14px);opacity:0}}
+.boot__body{padding:20px 20px 24px;font-family:var(--mono);font-size:14px;direction:ltr;text-align:start}
+.boot__line{margin:7px 0;color:var(--ink-dim);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.boot__line.is-on{opacity:1;transform:none}
+.boot__line:last-child{color:var(--ink)}
+
+/* hero avatar: circle, orbiting badges, click to spin */
+.hero__stage{position:relative;width:230px;height:230px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.hero__avatar{
+  position:relative;width:168px;height:168px;margin:0;border-radius:50%;overflow:hidden;
+  border:2px solid var(--accent);cursor:pointer;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 12%,transparent),0 24px 60px -20px rgba(0,0,0,.6);
+  transition:transform .2s;
+}
+.hero__avatar:hover{transform:scale(1.04)}
+.hero__avatar:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hero__avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hero__avatar.is-spinning{animation:coinSpin .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes coinSpin{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(360deg)}}
+.hero__spin-hint{
+  position:absolute;inset-inline-end:6px;bottom:6px;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--accent);color:#06130c;
+  font-size:15px;font-family:var(--mono);border:2px solid var(--bg);
+}
+.hero__spin-cap{text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);margin:0 0 34px}
+.orbit-badge{
+  position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--accent);
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.5);pointer-events:none;
+}
+.orbit-badge--1{animation:orbit1 16s linear infinite}
+@keyframes orbit1{from{transform:rotate(0deg) translateX(104px) rotate(0deg)}to{transform:rotate(360deg) translateX(104px) rotate(-360deg)}}
+.orbit-badge--2{animation:orbit2 22s linear infinite reverse}
+@keyframes orbit2{from{transform:rotate(140deg) translateX(104px) rotate(-140deg)}to{transform:rotate(500deg) translateX(104px) rotate(-500deg)}}
+.orbit-badge--3{width:44px;margin:-18px 0 0 -22px;animation:orbit3 26s linear infinite}
+@keyframes orbit3{from{transform:rotate(250deg) translateX(104px) rotate(-250deg)}to{transform:rotate(610deg) translateX(104px) rotate(-610deg)}}
+@media (max-width:640px){
+  .hero__stage{width:200px;height:200px}
+  .hero__avatar{width:140px;height:140px}
+  .orbit-badge--1{animation-name:orbit1s}.orbit-badge--2{animation-name:orbit2s}.orbit-badge--3{animation-name:orbit3s}
+}
+@keyframes orbit1s{from{transform:rotate(0deg) translateX(88px) rotate(0deg)}to{transform:rotate(360deg) translateX(88px) rotate(-360deg)}}
+@keyframes orbit2s{from{transform:rotate(140deg) translateX(88px) rotate(-140deg)}to{transform:rotate(500deg) translateX(88px) rotate(-500deg)}}
+@keyframes orbit3s{from{transform:rotate(250deg) translateX(88px) rotate(-250deg)}to{transform:rotate(610deg) translateX(88px) rotate(-610deg)}}
+@media (prefers-reduced-motion:reduce){
+  .orbit-badge--1{animation:none;transform:rotate(0deg) translateX(104px) rotate(0deg)}
+  .orbit-badge--2{animation:none;transform:rotate(140deg) translateX(104px) rotate(-140deg)}
+  .orbit-badge--3{animation:none;transform:rotate(250deg) translateX(104px) rotate(-250deg)}
+}
+
 /* about photo */
 .about__photo{margin:0 0 22px}
 .about__photo img{
