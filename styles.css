@@ -224,24 +224,6 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
   .lightbox__nav--next{inset-inline-end:calc(50% - 64px)}
 }
 
-/* boot intro */
-.boot{
-  position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
-  background:var(--bg);padding:20px;transition:opacity .5s,visibility .5s;
-}
-.boot.is-done{opacity:0;visibility:hidden;pointer-events:none}
-.boot.is-off{display:none}
-.boot__panel{
-  width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  box-shadow:0 30px 80px -30px rgba(0,0,0,.7);overflow:hidden;
-  animation:bootPop .45s cubic-bezier(.2,.9,.3,1.2);
-}
-@keyframes bootPop{from{transform:scale(.92) translateY(14px);opacity:0}}
-.boot__body{padding:20px 20px 24px;font-family:var(--mono);font-size:14px;direction:ltr;text-align:start}
-.boot__line{margin:7px 0;color:var(--ink-dim);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
-.boot__line.is-on{opacity:1;transform:none}
-.boot__line:last-child{color:var(--ink)}
-
 /* hero avatar: circle, orbiting badges, click to spin */
 .hero__stage{position:relative;width:230px;height:230px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
 .hero__avatar{
@@ -259,12 +241,9 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
 .hero__avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .hero__avatar.is-spinning{animation:coinSpin .9s cubic-bezier(.3,.7,.3,1)}
 @keyframes coinSpin{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(360deg)}}
-.hero__spin-hint{
-  position:absolute;inset-inline-end:6px;bottom:6px;width:30px;height:30px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;background:var(--accent);color:#06130c;
-  font-size:15px;font-family:var(--mono);border:2px solid var(--bg);
-}
-.hero__spin-cap{text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);margin:0 0 34px}
+.hero__spin-cap{text-align:center;font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin:0 0 30px;opacity:.8}
+.hero__name--type{text-transform:none;font-size:clamp(38px,6.5vw,76px);letter-spacing:-.01em;min-height:1.05em}
+.hero__role{min-height:1.6em}
 @media (max-width:640px){
   .hero__stage{width:200px;height:200px}
   .hero__avatar{width:140px;height:140px}
