@@ -42,11 +42,9 @@
       'work.ads2.t': 'Sales-Driven Design', 'work.ads2.d': 'Designs focused on driving sales and supporting paid campaigns.', 'work.ads2.k': 'Pretty is easy. Selling is the job.',
       'case.title': 'Case study: Multi Vision', 'case.ongoing': 'Ongoing',
       'case.sub': 'A finishing & interior-design company in New Damietta. I run its marketing, not just its designs.',
-      'case.1.t': 'Content engine', 'case.1.d': 'Branded educational motion videos, covers and captions: a repeatable system, not one-off posts.',
-      'case.2.t': 'Instagram strategy', 'case.2.d': 'A content and growth plan aimed at the first 500 followers, built on teaching before selling.',
-      'case.3.t': '11-part marketing plan', 'case.3.d': 'Positioning, audience, content pillars and publishing rhythm, documented and running.',
+      'case.charts.t': 'Numbers, not claims', 'case.charts.d': 'Real charts from the Instagram Insights dashboard slot in here as the campaign grows.',
       'case.note': 'In progress, updated as the campaign grows.',
-      'stats.1': 'Years of experience', 'stats.2': 'Brands & clients', 'stats.3': 'Portfolio pages', 'stats.4': 'Adobe tools, mastered',
+      'stats.1': 'Years of experience', 'stats.2': 'Clients', 'stats.3': 'Portfolio pages', 'stats.4': 'Adobe tools, mastered',
       'about.title': 'About', 'about.cs': 'Career summary',
       'about.cs.d': 'Creative graphic designer with 4+ years in graphic design, social media and branding. Passionate about AI-powered marketing videos and delivering high-quality work. I bring ideas, not just execution, to make clients happy.',
       'about.xp': 'Experience', 'about.xp.t': 'Graphic Designer — Freelance & personal projects',
@@ -84,11 +82,9 @@
       'work.ads2.t': 'تصميم يبيع', 'work.ads2.d': 'تصميمات موجهة لدعم المبيعات والحملات الممولة.', 'work.ads2.k': 'الجمال سهل. البيع هو الشغلانة.',
       'case.title': 'قصة شغل: مالتي فيجن', 'case.ongoing': 'مستمرة',
       'case.sub': 'شركة تشطيبات وتصميم داخلي في دمياط الجديدة. أنا ماسك التسويق كله، مش بس التصميمات.',
-      'case.1.t': 'ماكينة المحتوى', 'case.1.d': 'فيديوهات موشن تعليمية بالبراند، أغلفة وكابشنز: سيستم بيتكرر، مش بوستات عشوائية.',
-      'case.2.t': 'استراتيجية إنستجرام', 'case.2.d': 'خطة محتوى ونمو هدفها أول 500 متابع، مبنية على التعليم قبل البيع.',
-      'case.3.t': 'خطة تسويق من 11 محور', 'case.3.d': 'مكانة البراند، الجمهور، محاور المحتوى وإيقاع النشر، كلها مكتوبة وشغالة.',
+      'case.charts.t': 'أرقام، مش كلام', 'case.charts.d': 'رسوم بيانية حقيقية من لوحة إنستجرام إنسايتس هتتحط هنا أول ما الحملة تكبر.',
       'case.note': 'شغل مستمر، بيتحدّث أول بأول مع نمو الحملة.',
-      'stats.1': 'سنين خبرة', 'stats.2': 'براند وعميل', 'stats.3': 'صفحة بورتفوليو', 'stats.4': 'برامج أدوبي',
+      'stats.1': 'سنين خبرة', 'stats.2': 'عميل', 'stats.3': 'صفحة بورتفوليو', 'stats.4': 'برامج أدوبي',
       'about.title': 'عني', 'about.cs': 'الملخص المهني',
       'about.cs.d': 'مصمم جرافيك مبدع بخبرة أكتر من 4 سنين في الجرافيك ديزاين والسوشيال ميديا والهوية البصرية. شغوف بفيديوهات التسويق بالذكاء الاصطناعي وتسليم شغل بجودة عالية. أنا بجيب أفكار، مش بس تنفيذ، عشان العميل يبقى مبسوط.',
       'about.xp': 'الخبرة', 'about.xp.t': 'جرافيك ديزاينر — فريلانس ومشاريع شخصية',
@@ -187,7 +183,7 @@
     document.querySelectorAll('.contact-grid .contact-card').forEach(function (el, i) { rv.push([el, '', (i % 3) * 70]); });
     var caseMedia = document.querySelector('.case__media');
     if (caseMedia) rv.push([caseMedia, 'reveal--left', 0]);
-    document.querySelectorAll('.case__point,.case__note').forEach(function (el, i) { rv.push([el, 'reveal--right', i * 70]); });
+    document.querySelectorAll('.case__points > *').forEach(function (el, i) { rv.push([el, 'reveal--right', i * 70]); });
     var aboutText = document.querySelector('.about__text');
     if (aboutText) rv.push([aboutText, 'reveal--left', 0]);
     var aboutSide = document.querySelector('.about__side');
