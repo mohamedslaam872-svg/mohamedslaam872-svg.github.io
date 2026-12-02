@@ -284,7 +284,7 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
   .grid--4,.contact-grid{grid-template-columns:1fr}
   .stats{padding:26px 18px;grid-template-columns:repeat(2,1fr)}
   .case{gap:26px}
-  .case__slot{width:100%;height:auto;max-height:62vh}
+  .case__slot{width:100%;height:340px}
   .about{gap:30px}
 }
 @media (prefers-reduced-motion:reduce){
