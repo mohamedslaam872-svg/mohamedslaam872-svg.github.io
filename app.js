@@ -23,8 +23,7 @@
       'hero.role': 'Graphic Designer | Branding | Social Media',
       'hero.chip1': '2+ years experience', 'hero.present': 'Present', 'hero.chip3': 'Egypt · Gulf',
       'hero.cta1': 'View work', 'hero.cta2': 'Get in touch',
-      'hero.spin': 'click me ↻',
-      'boot.ready': "ideas loaded. let's create.",
+      'hero.spin': 'click to spin',
       'services.title': 'What I do',
       'services.1.t': 'Brand Identity', 'services.1.d': 'Logos and full visual identities built to last — from the first mark to the complete brand system.',
       'services.2.t': 'Social Media Design', 'services.2.d': 'Feeds, campaigns and seasonal content that move people from awareness to conversion.',
@@ -60,8 +59,7 @@
       'hero.role': 'جرافيك ديزاينر | هوية بصرية | سوشيال ميديا',
       'hero.chip1': 'أكتر من سنتين خبرة', 'hero.present': 'دلوقتي', 'hero.chip3': 'مصر · الخليج',
       'hero.cta1': 'شوف الشغل', 'hero.cta2': 'كلمني',
-      'hero.spin': 'دوس عليّا ↻',
-      'boot.ready': 'الأفكار جاهزة. يلا نبدع.',
+      'hero.spin': 'دوس عشان تلف',
       'services.title': 'بعمل إيه',
       'services.1.t': 'هوية بصرية', 'services.1.d': 'لوجوهات وهويات بصرية كاملة معمولة تعيش — من أول العلامة لحد سيستم البراند الكامل.',
       'services.2.t': 'تصميم سوشيال ميديا', 'services.2.d': 'فيدات وحملات ومحتوى مواسم يودّي الناس من الوعي للتحويل.',
@@ -109,27 +107,47 @@
   });
   try { setLang(localStorage.getItem('ms-lang') || 'en'); } catch (e) { setLang('en'); }
 
-  // ---- boot intro (once per session, click to skip) ----
-  var boot = document.getElementById('boot');
-  if (boot) {
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var booted = false;
-    try { booted = sessionStorage.getItem('ms-booted') === '1'; } catch (e) {}
-    function endBoot() {
-      boot.classList.add('is-done');
-      setTimeout(function () { boot.classList.add('is-off'); }, 600);
-    }
-    if (booted || reduceMotion) {
-      boot.classList.add('is-off');
-    } else {
-      var lines = boot.querySelectorAll('.boot__line');
-      lines.forEach(function (ln, i) {
-        setTimeout(function () { ln.classList.add('is-on'); }, 280 + i * 340);
-      });
-      var bootTimer = setTimeout(endBoot, 280 + lines.length * 340 + 700);
-      boot.addEventListener('click', function () { clearTimeout(bootTimer); endBoot(); });
-      try { sessionStorage.setItem('ms-booted', '1'); } catch (e) {}
-    }
+  // ---- hero typewriter: name types out, then rotating roles ----
+  var typeNameEl = document.getElementById('typeName');
+  var typeRoleEl = document.getElementById('typeRole');
+  var nameCursor = document.getElementById('nameCursor');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeNameEl && typeRoleEl && !reduceMotion) {
+    var roles = ['Graphic Designer', 'Branding', 'Social Media', 'AI Marketing Videos'];
+    var startType = function () {
+      var name = 'Mohamed Slaam';
+      typeNameEl.textContent = '';
+      typeRoleEl.textContent = '';
+      var ni = 0;
+      var nt = setInterval(function () {
+        typeNameEl.textContent += name[ni++];
+        if (ni >= name.length) {
+          clearInterval(nt);
+          if (nameCursor) nameCursor.style.display = 'none';
+          setTimeout(typeRoleLoop, 300);
+        }
+      }, 75);
+      var ri = 0;
+      var typeRoleLoop = function () {
+        var word = roles[ri % roles.length];
+        var ci = 0;
+        var ct = setInterval(function () {
+          typeRoleEl.textContent = word.slice(0, ++ci);
+          if (ci >= word.length) {
+            clearInterval(ct);
+            setTimeout(function () { eraseRole(word); }, 1600);
+          }
+        }, 60);
+      };
+      var eraseRole = function (word) {
+        var ci = word.length;
+        var et = setInterval(function () {
+          typeRoleEl.textContent = word.slice(0, --ci);
+          if (ci <= 0) { clearInterval(et); ri++; setTimeout(typeRoleLoop, 350); }
+        }, 28);
+      };
+    };
+    setTimeout(startType, 450);
   }
 
   // ---- hero avatar: click to spin ----
