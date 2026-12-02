@@ -12,22 +12,6 @@
 </head>
 <body>
 
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot__panel">
-    <div class="terminal__bar">
-      <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-      <span class="terminal__title">creativity.sys</span>
-    </div>
-    <div class="boot__body">
-      <p class="boot__line"><span class="prompt">$</span> boot creativity.sys</p>
-      <p class="boot__line">[ok] branding</p>
-      <p class="boot__line">[ok] social media</p>
-      <p class="boot__line">[ok] ai-powered video</p>
-      <p class="boot__line"><span class="prompt">&gt;</span> <span data-i18n="boot.ready">ideas loaded. let's create.</span> <span class="cursor">▊</span></p>
-    </div>
-  </div>
-</div>
-
 <div class="scanlines" aria-hidden="true"></div>
 
 <header class="nav" id="top">
@@ -48,6 +32,28 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero">
+    <div class="hero__stage">
+      <figure class="hero__avatar" id="heroAvatar" role="button" tabindex="0" aria-label="Mohamed Slaam">
+        <img src="about-photo.jpg" alt="Mohamed Slaam">
+      </figure>
+    </div>
+    <p class="hero__spin-cap" data-i18n="hero.spin">click to spin</p>
+
+    <h1 class="hero__name hero__name--type"><span id="typeName">Mohamed Slaam</span><span class="cursor" id="nameCursor">▊</span></h1>
+    <p class="hero__name-ar">محمد سلام</p>
+    <p class="hero__role"><span id="typeRole">Graphic Designer | Branding | Social Media</span> <span class="cursor">▊</span></p>
+
+    <div class="chips">
+      <span class="chip" data-i18n="hero.chip1">2+ years experience</span>
+      <span class="chip">2023 — <span data-i18n="hero.present">Present</span></span>
+      <span class="chip" data-i18n="hero.chip3">Egypt · Gulf</span>
+    </div>
+
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#work" data-i18n="hero.cta1">View work</a>
+      <a class="btn" href="#contact" data-i18n="hero.cta2">Get in touch</a>
+    </div>
+
     <div class="terminal">
       <div class="terminal__bar">
         <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
@@ -62,28 +68,6 @@
       </div>
     </div>
 
-    <div class="hero__stage">
-      <figure class="hero__avatar" id="heroAvatar" role="button" tabindex="0" aria-label="Mohamed Slaam">
-        <img src="about-photo.jpg" alt="Mohamed Slaam">
-        <span class="hero__spin-hint" aria-hidden="true">↻</span>
-      </figure>
-    </div>
-    <p class="hero__spin-cap" data-i18n="hero.spin">click me ↻</p>
-
-    <h1 class="hero__name">MOHAMED<br>SLAAM<span class="accent">.</span></h1>
-    <p class="hero__name-ar">محمد سلام</p>
-    <p class="hero__role" data-i18n="hero.role">Graphic Designer <span class="sep">|</span> Branding <span class="sep">|</span> Social Media</p>
-
-    <div class="chips">
-      <span class="chip" data-i18n="hero.chip1">2+ years experience</span>
-      <span class="chip">2023 — <span data-i18n="hero.present">Present</span></span>
-      <span class="chip" data-i18n="hero.chip3">Egypt · Gulf</span>
-    </div>
-
-    <div class="hero__cta">
-      <a class="btn btn--solid" href="#work" data-i18n="hero.cta1">View work</a>
-      <a class="btn" href="#contact" data-i18n="hero.cta2">Get in touch</a>
-    </div>
   </section>
 
   <!-- ============ SERVICES ============ -->
