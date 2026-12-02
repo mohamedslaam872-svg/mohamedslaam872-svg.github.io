@@ -43,10 +43,9 @@
       'case.title': 'Case study: Multi Vision', 'case.ongoing': 'Ongoing',
       'case.sub': 'A finishing & interior-design company in New Damietta. I run its marketing, not just its designs.',
       'case.charts.t': 'Numbers, not claims',
-      'case.s1': 'Facebook views · last 90 days', 'case.s2': 'Instagram posts published',
-      'case.s3': 'Ready content pieces', 'case.s4': 'Reels produced',
-      'case.s5': 'Motion videos', 'case.s6': 'Marketing plan sections',
-      'case.note': 'Snapshot Nov 26, in progress and updated as the campaign grows.',
+      'case.stat': 'Views in the first month managing the Instagram account',
+      'case.stat2': 'Highest views achieved in a single month',
+      'case.slot': 'Apartment-handover reel · adding next',
       'stats.1': 'Years of experience', 'stats.2': 'Clients', 'stats.3': 'Portfolio pages', 'stats.4': 'Adobe tools, mastered',
       'about.title': 'About', 'about.cs': 'Career summary',
       'about.cs.d': 'Creative graphic designer with 4+ years in graphic design, social media and branding. Passionate about AI-powered marketing videos and delivering high-quality work. I bring ideas, not just execution, to make clients happy.',
@@ -86,10 +85,9 @@
       'case.title': 'قصة شغل: مالتي فيجن', 'case.ongoing': 'مستمرة',
       'case.sub': 'شركة تشطيبات وتصميم داخلي في دمياط الجديدة. أنا ماسك التسويق كله، مش بس التصميمات.',
       'case.charts.t': 'أرقام، مش كلام',
-      'case.s1': 'مشاهدات فيسبوك · آخر 90 يوم', 'case.s2': 'بوست إنستجرام اتنشر',
-      'case.s3': 'قطعة محتوى جاهزة', 'case.s4': 'ريلز اتعمل',
-      'case.s5': 'فيديوهات موشن', 'case.s6': 'محور في خطة التسويق',
-      'case.note': 'لقطة 26 نوفمبر، شغل مستمر وبيتحدّث أول بأول مع نمو الحملة.',
+      'case.stat': 'مشاهدة في أول شهر إدارة حساب إنستجرام',
+      'case.stat2': 'أعلى مشاهدات في شهر واحد',
+      'case.slot': 'ريل تسليم الشقة · هيتحط هنا',
       'stats.1': 'سنين خبرة', 'stats.2': 'عميل', 'stats.3': 'صفحة بورتفوليو', 'stats.4': 'برامج أدوبي',
       'about.title': 'عني', 'about.cs': 'الملخص المهني',
       'about.cs.d': 'مصمم جرافيك مبدع بخبرة أكتر من 4 سنين في الجرافيك ديزاين والسوشيال ميديا والهوية البصرية. شغوف بفيديوهات التسويق بالذكاء الاصطناعي وتسليم شغل بجودة عالية. أنا بجيب أفكار، مش بس تنفيذ، عشان العميل يبقى مبسوط.',
@@ -232,11 +230,6 @@
     var img = card.querySelector('.card__cover img');
     items.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', card: card });
     card.addEventListener('click', function () { openLb(i); });
-  });
-  document.querySelectorAll('.case__covers img').forEach(function (img) {
-    var idx = items.length;
-    items.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', title: img.getAttribute('data-title') || '' });
-    img.addEventListener('click', function () { openLb(idx); });
   });
   var cur = 0;
   function render() {
