@@ -23,6 +23,8 @@
       'hero.role': 'Graphic Designer | Branding | Social Media',
       'hero.chip1': '2+ years experience', 'hero.present': 'Present', 'hero.chip3': 'Egypt · Gulf',
       'hero.cta1': 'View work', 'hero.cta2': 'Get in touch',
+      'hero.spin': 'click me ↻',
+      'boot.ready': "ideas loaded. let's create.",
       'services.title': 'What I do',
       'services.1.t': 'Brand Identity', 'services.1.d': 'Logos and full visual identities built to last — from the first mark to the complete brand system.',
       'services.2.t': 'Social Media Design', 'services.2.d': 'Feeds, campaigns and seasonal content that move people from awareness to conversion.',
@@ -58,6 +60,8 @@
       'hero.role': 'جرافيك ديزاينر | هوية بصرية | سوشيال ميديا',
       'hero.chip1': 'أكتر من سنتين خبرة', 'hero.present': 'دلوقتي', 'hero.chip3': 'مصر · الخليج',
       'hero.cta1': 'شوف الشغل', 'hero.cta2': 'كلمني',
+      'hero.spin': 'دوس عليّا ↻',
+      'boot.ready': 'الأفكار جاهزة. يلا نبدع.',
       'services.title': 'بعمل إيه',
       'services.1.t': 'هوية بصرية', 'services.1.d': 'لوجوهات وهويات بصرية كاملة معمولة تعيش — من أول العلامة لحد سيستم البراند الكامل.',
       'services.2.t': 'تصميم سوشيال ميديا', 'services.2.d': 'فيدات وحملات ومحتوى مواسم يودّي الناس من الوعي للتحويل.',
@@ -104,6 +108,44 @@
     setLang(html.getAttribute('lang') === 'ar' ? 'en' : 'ar');
   });
   try { setLang(localStorage.getItem('ms-lang') || 'en'); } catch (e) { setLang('en'); }
+
+  // ---- boot intro (once per session, click to skip) ----
+  var boot = document.getElementById('boot');
+  if (boot) {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var booted = false;
+    try { booted = sessionStorage.getItem('ms-booted') === '1'; } catch (e) {}
+    function endBoot() {
+      boot.classList.add('is-done');
+      setTimeout(function () { boot.classList.add('is-off'); }, 600);
+    }
+    if (booted || reduceMotion) {
+      boot.classList.add('is-off');
+    } else {
+      var lines = boot.querySelectorAll('.boot__line');
+      lines.forEach(function (ln, i) {
+        setTimeout(function () { ln.classList.add('is-on'); }, 280 + i * 340);
+      });
+      var bootTimer = setTimeout(endBoot, 280 + lines.length * 340 + 700);
+      boot.addEventListener('click', function () { clearTimeout(bootTimer); endBoot(); });
+      try { sessionStorage.setItem('ms-booted', '1'); } catch (e) {}
+    }
+  }
+
+  // ---- hero avatar: click to spin ----
+  var avatar = document.getElementById('heroAvatar');
+  if (avatar) {
+    var spin = function () {
+      avatar.classList.remove('is-spinning');
+      void avatar.offsetWidth;
+      avatar.classList.add('is-spinning');
+    };
+    avatar.addEventListener('click', spin);
+    avatar.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(); }
+    });
+    avatar.addEventListener('animationend', function () { avatar.classList.remove('is-spinning'); });
+  }
 
   // ---- work filters ----
   var filters = document.querySelectorAll('.filter');
