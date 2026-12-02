@@ -1,0 +1,122 @@
+// Mohamed Slaam portfolio — theme toggle, language toggle (EN/AR), work filters
+(function () {
+  var html = document.documentElement;
+
+  // ---- theme ----
+  var themeBtn = document.getElementById('themeToggle');
+  function setTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem('ms-theme', t); } catch (e) {}
+  }
+  themeBtn.addEventListener('click', function () {
+    setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  try { setTheme(localStorage.getItem('ms-theme') || 'dark'); } catch (e) { setTheme('dark'); }
+
+  // ---- i18n ----
+  var dict = {
+    en: {
+      'nav.work': 'Work', 'nav.services': 'Services', 'nav.about': 'About', 'nav.contact': 'Contact',
+      'hero.whoami': 'Graphic designer — branding, social media, AI-powered marketing videos.',
+      'hero.mission': 'I bring ideas, not just execution.',
+      'hero.role': 'Graphic Designer | Branding | Social Media',
+      'hero.chip1': '2+ years experience', 'hero.present': 'Present', 'hero.chip3': 'Egypt · Gulf',
+      'hero.cta1': 'View work', 'hero.cta2': 'Get in touch',
+      'services.title': 'What I do',
+      'services.1.t': 'Brand Identity', 'services.1.d': 'Logos and full visual identities built to last — from the first mark to the complete brand system.',
+      'services.2.t': 'Social Media Design', 'services.2.d': 'Feeds, campaigns and seasonal content that move people from awareness to conversion.',
+      'services.3.t': 'Advertising', 'services.3.d': 'Visual ad content that supports campaigns and actually achieves their goals.',
+      'services.4.t': 'AI-Powered Marketing Videos', 'services.4.d': 'Marketing videos produced with the newest AI workflows, without losing the human idea.',
+      'work.title': 'Selected work', 'work.sub': 'Real clients, real briefs. Filter by field.',
+      'work.all': 'All', 'work.branding': 'Branding', 'work.social': 'Social Media', 'work.ads': 'Advertising',
+      'work.berrys.t': 'Brand Identity', 'work.berrys.d': 'Full identity for a nail-care brand: logo, packaging, bags and stationery.', 'work.berrys.k': 'A soft, premium look that carries from the bag to the feed.',
+      'work.dapper.t': 'Brand Identity', 'work.dapper.d': 'Identity and visual language for a menswear label.', 'work.dapper.k': 'Sharp type and disciplined grids for a sharp product.',
+      'work.star.t': 'Branding + Social', 'work.star.d': 'Brand visuals and social content for a fashion retailer.', 'work.star.k': 'One visual voice across every drop.',
+      'work.hala.t': 'Social Media', 'work.hala.d': 'Travel content and campaign designs for a tourism brand.', 'work.hala.k': 'Destinations people can feel before they book.',
+      'work.mv.t': 'Social + Campaigns', 'work.mv.d': 'Awareness and campaign content for a finishing & interior design company.', 'work.mv.k': 'From zero to a page that sells the craft.',
+      'work.mnafea.t': 'Campaigns', 'work.mnafea.d': 'Awareness and seasonal campaigns for Mnafea Marketing Agency & Web Solutions.', 'work.mnafea.k': 'Seasonal content all year, never off-brand.',
+      'work.marks.t': 'Logo Wall', 'work.marks.d': 'A wall of marks: Madar, El-Alamya, T&D, Multi Vision and more.', 'work.marks.k': 'Every mark earns its place.',
+      'work.ramadan.t': 'Ramadan & Occasions', 'work.ramadan.d': 'Visual content for seasonal events and promotions all year.', 'work.ramadan.k': 'Right moment, right look.',
+      'work.ads2.t': 'Sales-Driven Design', 'work.ads2.d': 'Designs focused on driving sales and supporting paid campaigns.', 'work.ads2.k': 'Pretty is easy. Selling is the job.',
+      'stats.1': 'Years of experience', 'stats.2': 'Brands & clients', 'stats.3': 'Portfolio pages', 'stats.4': 'Adobe tools, mastered',
+      'about.title': 'About', 'about.cs': 'Career summary',
+      'about.cs.d': 'Creative graphic designer with 2+ years in graphic design, social media and branding. Passionate about AI-powered marketing videos and delivering high-quality work. I bring ideas, not just execution, to make clients happy.',
+      'about.xp': 'Experience', 'about.xp.t': 'Graphic Designer — Freelance & personal projects',
+      'about.xp.1': 'Designed logos, social media posts and marketing visuals.',
+      'about.xp.2': 'Created brand identities and visual concepts for various projects.',
+      'about.xp.3': 'Delivered creative designs for digital platforms using Adobe Photoshop & Illustrator.',
+      'about.skills': 'Software skills', 'about.partners': 'Partners of success',
+      'about.partners.d': 'Al-Hayat Medical Labs · Multi Vision · Mnafea · Madar · El-Alamya · T&D · Berry\'s Nails · Dapper · Hala Tourism · Star Fashion',
+      'contact.title': 'Keep in touch', 'contact.sub': 'Have a brand to build or a feed to fix? My inbox is open.',
+      'footer.made': 'Designed & built with taste.'
+    },
+    ar: {
+      'nav.work': 'الشغل', 'nav.services': 'الخدمات', 'nav.about': 'عني', 'nav.contact': 'تواصل',
+      'hero.whoami': 'مصمم جرافيك — هوية بصرية، سوشيال ميديا، وفيديوهات تسويق بالذكاء الاصطناعي.',
+      'hero.mission': 'أنا بجيب أفكار، مش بس تنفيذ.',
+      'hero.role': 'جرافيك ديزاينر | هوية بصرية | سوشيال ميديا',
+      'hero.chip1': 'أكتر من سنتين خبرة', 'hero.present': 'دلوقتي', 'hero.chip3': 'مصر · الخليج',
+      'hero.cta1': 'شوف الشغل', 'hero.cta2': 'كلمني',
+      'services.title': 'بعمل إيه',
+      'services.1.t': 'هوية بصرية', 'services.1.d': 'لوجوهات وهويات بصرية كاملة معمولة تعيش — من أول العلامة لحد سيستم البراند الكامل.',
+      'services.2.t': 'تصميم سوشيال ميديا', 'services.2.d': 'فيدات وحملات ومحتوى مواسم يودّي الناس من الوعي للتحويل.',
+      'services.3.t': 'إعلانات', 'services.3.d': 'محتوى إعلاني بصري يدعم الحملات ويحقق أهدافها فعلاً.',
+      'services.4.t': 'فيديوهات تسويق بالذكاء الاصطناعي', 'services.4.d': 'فيديوهات تسويقية بأحدث تقنيات الـAI، من غير ما تضيع الفكرة الإنسانية.',
+      'work.title': 'من الشغل', 'work.sub': 'عملاء حقيقيين، وبريفات حقيقية. فلتر حسب المجال.',
+      'work.all': 'الكل', 'work.branding': 'هوية بصرية', 'work.social': 'سوشيال ميديا', 'work.ads': 'إعلانات',
+      'work.berrys.t': 'هوية بصرية', 'work.berrys.d': 'هوية كاملة لبراند عناية بالأظافر: لوجو، عبوات، أكياس وستيشنري.', 'work.berrys.k': 'شكل ناعم وفخم بيمشي من الكيس للفيد.',
+      'work.dapper.t': 'هوية بصرية', 'work.dapper.d': 'هوية ولغة بصرية لبراند ملابس رجالي.', 'work.dapper.k': 'تايبوجرافي حاد وجريد منضبط لمنتج حاد.',
+      'work.star.t': 'براندينج + سوشيال', 'work.star.d': 'هوية بصرية ومحتوى سوشيال لمتجر أزياء.', 'work.star.k': 'صوت بصري واحد في كل نزلة.',
+      'work.hala.t': 'سوشيال ميديا', 'work.hala.d': 'محتوى سفر وتصميمات حملات لبراند سياحة.', 'work.hala.k': 'وجهات الناس بتحس بيها قبل ما تحجز.',
+      'work.mv.t': 'سوشيال + حملات', 'work.mv.d': 'محتوى وعي وحملات لشركة تشطيبات وتصميم داخلي.', 'work.mv.k': 'من الصفر لصفحة بتبيع الصنعة.',
+      'work.mnafea.t': 'حملات', 'work.mnafea.d': 'حملات وعي ومواسم لوكالة منافع للتسويق وحلول الويب.', 'work.mnafea.k': 'محتوى مواسم طول السنة، ودايماً على البراند.',
+      'work.marks.t': 'حائط اللوجوهات', 'work.marks.d': 'مجموعة علامات: مدار، العلمية، T&D، مالتي فيجن وغيرهم.', 'work.marks.k': 'كل علامة بتستاهل مكانها.',
+      'work.ramadan.t': 'رمضان والمناسبات', 'work.ramadan.d': 'محتوى بصري للمناسبات والعروض على مدار السنة.', 'work.ramadan.k': 'اللحظة الصح، بالشكل الصح.',
+      'work.ads2.t': 'تصميم يبيع', 'work.ads2.d': 'تصميمات موجهة لدعم المبيعات والحملات الممولة.', 'work.ads2.k': 'الجمال سهل. البيع هو الشغلانة.',
+      'stats.1': 'سنين خبرة', 'stats.2': 'براند وعميل', 'stats.3': 'صفحة بورتفوليو', 'stats.4': 'برامج أدوبي',
+      'about.title': 'عني', 'about.cs': 'الملخص المهني',
+      'about.cs.d': 'مصمم جرافيك مبدع بخبرة أكتر من سنتين في الجرافيك ديزاين والسوشيال ميديا والهوية البصرية. شغوف بفيديوهات التسويق بالذكاء الاصطناعي وتسليم شغل بجودة عالية. أنا بجيب أفكار، مش بس تنفيذ، عشان العميل يبقى مبسوط.',
+      'about.xp': 'الخبرة', 'about.xp.t': 'جرافيك ديزاينر — فريلانس ومشاريع شخصية',
+      'about.xp.1': 'تصميم لوجوهات وبوستات سوشيال ميديا وخامات تسويقية.',
+      'about.xp.2': 'بناء هويات بصرية وكونسبتس لمشاريع مختلفة.',
+      'about.xp.3': 'تسليم تصميمات للمنصات الرقمية بفوتوشوب وإليستريتور.',
+      'about.skills': 'البرامج', 'about.partners': 'شركاء النجاح',
+      'about.partners.d': 'الحياة للتحاليل الطبية · مالتي فيجن · منافع · مدار · العلمية · T&D · Berry\'s Nails · Dapper · هلا للسياحة · ستار فاشن',
+      'contact.title': 'خليك على تواصل', 'contact.sub': 'عندك براند يتبني أو فيد يتظبط؟ الإيميل مفتوح.',
+      'footer.made': 'مصمم ومتنفذ بذوق.'
+    }
+  };
+
+  var langBtn = document.getElementById('langToggle');
+  function setLang(l) {
+    var d = dict[l];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (d[k]) el.textContent = d[k];
+    });
+    html.setAttribute('lang', l);
+    html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    langBtn.textContent = l === 'ar' ? 'EN' : 'عربي';
+    try { localStorage.setItem('ms-lang', l); } catch (e) {}
+  }
+  langBtn.addEventListener('click', function () {
+    setLang(html.getAttribute('lang') === 'ar' ? 'en' : 'ar');
+  });
+  try { setLang(localStorage.getItem('ms-lang') || 'en'); } catch (e) { setLang('en'); }
+
+  // ---- work filters ----
+  var filters = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('#workGrid .card');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filters.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function (c) {
+        var show = f === 'all' || (c.getAttribute('data-cat') || '').split(' ').indexOf(f) !== -1;
+        c.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+})();
