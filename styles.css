@@ -97,7 +97,7 @@ a{color:inherit}
 .section__sub{color:var(--ink-dim);font-family:var(--mono);font-size:14px;margin-top:8px}
 .grid{display:grid;gap:20px;margin-top:34px}
 .grid--4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.grid--3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid--3{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 
 /* highlight cards */
 .hl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color .2s,transform .2s}
@@ -274,6 +274,14 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
 @media (max-width:640px){
   .hero__stage{width:200px;height:200px}
   .hero__avatar{width:140px;height:140px}
+  .hero{padding:52px 18px 44px}
+  .section{padding:46px 18px}
+  .grid--4,.contact-grid{grid-template-columns:1fr}
+  .stats{padding:26px 18px;grid-template-columns:repeat(2,1fr)}
+  .case{gap:26px}
+  .case__media video{width:100%;height:auto;max-height:62vh}
+  .case__covers{gap:8px}
+  .about{gap:30px}
 }
 @media (prefers-reduced-motion:reduce){
   .hero__avatar,.hero__stage{animation:none}
