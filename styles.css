@@ -63,10 +63,10 @@ a{color:inherit}
 .tool-btn:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ---------- hero ---------- */
-.hero{max-width:1100px;margin:0 auto;padding:72px 28px 60px}
+.hero{max-width:1100px;margin:0 auto;padding:72px 28px 60px;text-align:center}
 .terminal{
   max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  box-shadow:0 18px 50px -18px rgba(0,0,0,.55);margin-bottom:44px;overflow:hidden;
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.55);margin:0 auto 44px;overflow:hidden;text-align:start;
 }
 .terminal__bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--bg-2);border-bottom:1px solid var(--line)}
 .dot{width:11px;height:11px;border-radius:50%}
@@ -80,9 +80,9 @@ a{color:inherit}
 .hero__name{font-size:clamp(52px,9vw,110px);line-height:.95;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
 .hero__name-ar{font-family:'IBM Plex Sans Arabic',var(--sans);font-size:clamp(20px,3vw,30px);color:var(--accent);margin-top:10px;font-weight:600}
 .hero__role{margin-top:18px;font-family:var(--mono);font-size:clamp(14px,2vw,18px);color:var(--ink-dim)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center}
 .chip{font-family:var(--mono);font-size:12.5px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
-.hero__cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero__cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
 .btn{
   font-family:var(--mono);font-size:14px;text-decoration:none;padding:12px 24px;border-radius:8px;
   border:1px solid var(--accent);color:var(--accent);transition:background .15s,color .15s,transform .15s;
@@ -246,9 +246,13 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
 .hero__stage{position:relative;width:230px;height:230px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
 .hero__avatar{
   position:relative;width:168px;height:168px;margin:0;border-radius:50%;overflow:hidden;
-  border:2px solid var(--accent);cursor:pointer;
-  box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 12%,transparent),0 24px 60px -20px rgba(0,0,0,.6);
+  border:3px solid var(--accent);cursor:pointer;
+  animation:ringPulse 3s ease-in-out infinite;
   transition:transform .2s;
+}
+@keyframes ringPulse{
+  0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 0 20px 2px color-mix(in srgb,var(--accent) 45%,transparent),0 24px 60px -20px rgba(0,0,0,.6)}
+  50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 30%,transparent),0 0 38px 9px color-mix(in srgb,var(--accent) 65%,transparent),0 24px 60px -20px rgba(0,0,0,.6)}
 }
 .hero__avatar:hover{transform:scale(1.04)}
 .hero__avatar:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -261,31 +265,12 @@ html[dir="rtl"] .terminal__body,html[dir="rtl"] .nav__links a,html[dir="rtl"] .c
   font-size:15px;font-family:var(--mono);border:2px solid var(--bg);
 }
 .hero__spin-cap{text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);margin:0 0 34px}
-.orbit-badge{
-  position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;
-  display:flex;align-items:center;justify-content:center;border-radius:50%;
-  background:var(--panel);border:1px solid var(--line);
-  font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--accent);
-  box-shadow:0 6px 16px -6px rgba(0,0,0,.5);pointer-events:none;
-}
-.orbit-badge--1{animation:orbit1 16s linear infinite}
-@keyframes orbit1{from{transform:rotate(0deg) translateX(104px) rotate(0deg)}to{transform:rotate(360deg) translateX(104px) rotate(-360deg)}}
-.orbit-badge--2{animation:orbit2 22s linear infinite reverse}
-@keyframes orbit2{from{transform:rotate(140deg) translateX(104px) rotate(-140deg)}to{transform:rotate(500deg) translateX(104px) rotate(-500deg)}}
-.orbit-badge--3{width:44px;margin:-18px 0 0 -22px;animation:orbit3 26s linear infinite}
-@keyframes orbit3{from{transform:rotate(250deg) translateX(104px) rotate(-250deg)}to{transform:rotate(610deg) translateX(104px) rotate(-610deg)}}
 @media (max-width:640px){
   .hero__stage{width:200px;height:200px}
   .hero__avatar{width:140px;height:140px}
-  .orbit-badge--1{animation-name:orbit1s}.orbit-badge--2{animation-name:orbit2s}.orbit-badge--3{animation-name:orbit3s}
 }
-@keyframes orbit1s{from{transform:rotate(0deg) translateX(88px) rotate(0deg)}to{transform:rotate(360deg) translateX(88px) rotate(-360deg)}}
-@keyframes orbit2s{from{transform:rotate(140deg) translateX(88px) rotate(-140deg)}to{transform:rotate(500deg) translateX(88px) rotate(-500deg)}}
-@keyframes orbit3s{from{transform:rotate(250deg) translateX(88px) rotate(-250deg)}to{transform:rotate(610deg) translateX(88px) rotate(-610deg)}}
 @media (prefers-reduced-motion:reduce){
-  .orbit-badge--1{animation:none;transform:rotate(0deg) translateX(104px) rotate(0deg)}
-  .orbit-badge--2{animation:none;transform:rotate(140deg) translateX(104px) rotate(-140deg)}
-  .orbit-badge--3{animation:none;transform:rotate(250deg) translateX(104px) rotate(-250deg)}
+  .hero__avatar{animation:none}
 }
 
 /* about photo */
